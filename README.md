@@ -1,6 +1,10 @@
 # open-skydive
 
-An open-source, real-time, voice- and vision-driven computer-use desktop interface — an open alternative to OpenAI Skydive.
+> **开源版 Skydive —— 把实时桌面 AI 的「国内网络延迟」和「价格」一起打下来。**
+>
+> *Open-source real-time voice & vision desktop AI — built to break both the latency wall and the $500/mo price wall.*
+
+An open-source, cross-platform, native real-time computer-use interface engineered for **direct low-latency access (especially in China)** and **drastically lower cost**, powered by a shared Rust core, native OS shells, and pluggable domestic/global models (defaulting to **StepFun Realtime + DeepSeek-V4.1-Flash**).
 
 ## Vision
 
