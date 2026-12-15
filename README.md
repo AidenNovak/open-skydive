@@ -13,9 +13,17 @@ Traditional computer-use agents rely on slow, turn-based screenshot-and-wait loo
 - **BYOK & Local-First** — Pluggable model backends (Gemini Live API, OpenAI Realtime / GPT-6.1 Terra, Anthropic, and local open-source stacks like Qwen3-Omni / MiniCPM-o / UI-TARS / Qwen3-VL).
 - **Cross-Platform & Unrestricted** — Targeting macOS, Windows, and Linux with no geo-blocks or $500/mo paywalls.
 
-## Research & Architecture
+## Architecture & Research
 
-See [docs/research.md](docs/research.md) for the full technical teardown of OpenAI Skydive, 2026 multimodal/CUA alternatives, and proposed implementation architectures.
+- **Shared Core (Rust + UniFFI)**: Full-duplex orchestration, frame-diff gating, safety guardrails, and pluggable providers compiled directly into native apps via UniFFI (Swift & C# bindings).
+- **Native Clients**:
+  - **macOS**: Swift + AppKit + SwiftUI (`ScreenCaptureKit`, `AVAudioEngine`, click-through `NSWindow` overlay, `CGEvent` / `CGEventTap`, `AXUIElement`).
+  - **Windows**: C# (.NET NativeAOT + WinUI 3 + CsWin32) (`Windows.Graphics.Capture`, WASAPI, Layered click-through overlay, `SendInput` / low-level hooks, UI Automation).
+- **Default Dual-Brain Providers (Pluggable)**:
+  - **System 1 (Realtime Voice & Steering)**: StepFun Realtime API (`StepAudio` full-duplex WebSocket).
+  - **System 2 (Vision & Computer Use)**: DeepSeek-V4.1-Flash-1214 (`deepseek-flash`, OSWorld V2.1 83.3%, parallel tool calls).
+
+See [docs/architecture.md](docs/architecture.md) for the full system blueprint and [docs/research.md](docs/research.md) for the technical teardown of OpenAI Skydive and 2026 alternatives.
 
 ## Status
 
