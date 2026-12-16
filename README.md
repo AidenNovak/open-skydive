@@ -6,6 +6,22 @@
 
 An open-source, cross-platform, native real-time computer-use interface engineered for **direct low-latency access (especially in China)** and **drastically lower cost**, powered by a shared Rust core, native OS shells, and pluggable domestic/global models (defaulting to **StepFun Realtime + DeepSeek-V4.1-Flash**).
 
+## Philosophy
+
+> **We believe in CLI, but we build for humans.**
+
+Watching a pure video-stream GUI agent glide around clicking buttons looks magical in a 90-second launch film.
+Until you actually have real work to do.
+
+Most real desktop work today is **coding-agent and CLI territory**. If a 50ms shell command, native OS API, or background subagent can finish the job cleanly, forcing an AI to squint at pixels and perform 15 "fancy" mouse clicks is just slow theater. On the other hand, pure CLI feels like a silent black box—cold, opaque, and disconnected from what you're looking at.
+
+So **open-skydive** separates *getting work done* from *how it feels to a human*:
+
+- **CLI & Background Agents for real work** — Fast, deterministic, zero wasted clicks. Quiet translucent bubbles in the corner let you sense what's running without stealing focus.
+- **GUI & Voice for human rhythm** — The floating petal, attention beacon, frosted cards, and real-time voice (`send_user_message`) exist to keep your eyes, ears, and flow in sync—and step in with pixel-level GUI control only when GUI is genuinely the right tool.
+
+**Don't just click fancy. Get the job done, and make it feel human.**
+
 ## Vision
 
 Traditional computer-use agents rely on slow, turn-based screenshot-and-wait loops. **open-skydive** aims to bring **full-duplex, sub-second, human-in-the-loop desktop control** to everyone:
